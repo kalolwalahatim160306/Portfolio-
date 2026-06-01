@@ -99,7 +99,7 @@ p {
     left: 0;
     width: 100%;
     height: 100vh;
-    background: linear-gradient(-45deg, #0d0d12, #1a1b26, #161a2b, #0d0d12);
+    background: linear-gradient(-45deg, #F8F8F8, #e0e7ff, #fce7f3, #dcfce7, #F8F8F8);
     background-size: 400% 400%;
     animation: gradientBG 10s ease infinite;
     z-index: 9999;
@@ -123,33 +123,48 @@ p {
     max-width: 400px;
 }
 
-.preloader-icons {
-    display: flex;
-    gap: 2rem;
-    height: 70px;
-    align-items: flex-end;
+.icon-hole-animation {
+    position: relative;
+    width: 100px;
+    height: 150px;
+    margin-bottom: 1rem;
 }
 
-.bounce-icon {
+.icon-drop-zone {
+    width: 100px;
+    height: 120px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    z-index: 2;
+}
+
+#falling-skill-icon {
     width: 45px;
     height: 45px;
-    animation: bounce 0.5s cubic-bezier(0.28, 0.84, 0.42, 1) infinite alternate;
+    position: absolute;
+    bottom: -50px;
+    left: 27.5px;
+    object-fit: contain;
 }
 
-.bounce-icon.delay-1 { animation-delay: 0s; }
-.bounce-icon.delay-2 { animation-delay: 0.15s; }
-.bounce-icon.delay-3 { animation-delay: 0.3s; }
-.bounce-icon.delay-4 { animation-delay: 0.45s; }
-
-@keyframes bounce {
-    0% { transform: translateY(0) scale(1.1, 0.9); }
-    100% { transform: translateY(-40px) scale(0.9, 1.1); }
+.hole-ellipse {
+    width: 70px;
+    height: 20px;
+    background: #111;
+    border-radius: 50%;
+    position: absolute;
+    top: 110px;
+    left: 15px;
+    z-index: 1;
+    box-shadow: inset 0 6px 8px rgba(0,0,0,0.9);
 }
 
 .loading-bar-container {
     width: 100%;
     height: 6px;
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(0, 0, 0, 0.1);
     border-radius: 10px;
     overflow: hidden;
 }
@@ -276,6 +291,13 @@ body.dark-hover .custom-cursor-follower {
     .custom-cursor, .custom-cursor-follower {
         display: none;
     }
+}
+
+/* Hide main custom cursor while preloader is active */
+#preloader:hover ~ .custom-cursor,
+#preloader:hover ~ .custom-cursor-follower {
+    opacity: 0 !important;
+    display: none;
 }
 
 /* ==========================================================================

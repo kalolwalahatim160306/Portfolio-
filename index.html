@@ -20,18 +20,19 @@
 <body>
     <!-- Preloader -->
     <div id="preloader" class="preloader">
-        <div class="preloader-marquee">
+        <canvas id="splash-canvas" style="position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none;"></canvas>
+        <div class="preloader-marquee" style="z-index: 1;">
             <div class="marquee-track">
                 <span>KALOLWALA HATIM - KALOLWALA HATIM - KALOLWALA HATIM - </span>
                 <span>KALOLWALA HATIM - KALOLWALA HATIM - KALOLWALA HATIM - </span>
             </div>
         </div>
         <div class="preloader-content">
-            <div class="preloader-icons">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="bounce-icon delay-1">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="bounce-icon delay-2">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma" class="bounce-icon delay-3">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" class="bounce-icon delay-4">
+            <div class="icon-hole-animation">
+                <div class="icon-drop-zone">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Skill Icon" id="falling-skill-icon">
+                </div>
+                <div class="hole-ellipse"></div>
             </div>
             <div class="loading-bar-container">
                 <div class="loading-bar"></div>
@@ -577,6 +578,7 @@
     </main>
 
     <!-- Custom Script -->
+    <script src="splashCursor.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

@@ -241,28 +241,40 @@ document.addEventListener('DOMContentLoaded', () => {
        GSAP ADVANCED HERO ANIMATIONS
        ========================================================================== */
     if (typeof gsap !== 'undefined') {
-        // Glowing trail effect on loading page
-        const preloaderEl = document.getElementById('preloader');
-        if (preloaderEl) {
-            preloaderEl.addEventListener('mousemove', (e) => {
-                const scratch = document.createElement('div');
-                scratch.classList.add('scratch-mark');
-                
-                // Position at cursor
-                scratch.style.left = e.clientX + 'px';
-                scratch.style.top = e.clientY + 'px';
-                
-                preloaderEl.appendChild(scratch);
-                
-                // Remove after animation completes
-                setTimeout(() => {
-                    if(scratch.parentNode) scratch.remove();
-                }, 1000);
-            });
-        }
 
         // Master Timeline for Preloader and Hero Reveal
         const masterTl = gsap.timeline();
+        
+        // Initialize SplashCursor on the loading page
+        if (window.initSplashCursor) {
+            window.destroySplashCursor = window.initSplashCursor();
+        }
+
+        // Icon Hole Animation
+        const icons = [
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg",
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
+            "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+        ];
+        
+        const iconEl = document.getElementById('falling-skill-icon');
+        const iconTl = gsap.timeline({ repeat: -1 });
+
+        if (iconEl) {
+            icons.forEach(src => {
+                iconTl.call(() => {
+                    iconEl.src = src;
+                })
+                .fromTo(iconEl, 
+                    { bottom: -50, scale: 0.5, rotation: -30 }, 
+                    { bottom: 60, scale: 1.2, rotation: 0, duration: 0.4, ease: "power2.out" }
+                )
+                .to(iconEl, { bottom: 55, duration: 0.15, ease: "power1.inOut" })
+                .to(iconEl, { bottom: -50, scale: 0.5, rotation: 30, duration: 0.35, ease: "power2.in" });
+            });
+        }
 
         // 1. Loading Bar and Percentage Text (5 seconds)
         const progressObj = { value: 0 };
@@ -285,6 +297,11 @@ document.addEventListener('DOMContentLoaded', () => {
             onComplete: () => {
                 const el = document.getElementById('preloader');
                 if(el) el.style.display = 'none';
+                if(iconTl) iconTl.kill();
+                if(window.destroySplashCursor) {
+                    window.destroySplashCursor();
+                    window.destroySplashCursor = null;
+                }
             }
         }, "+=0.2")
         // 3. Hero background text reveal
